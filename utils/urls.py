@@ -1,0 +1,11 @@
+class ApiUrls:
+    BASE_URL = 'https://qa-stellarburgers.education-services.ru'
+    GET_INGREDIENTS_DATA = '/api/ingredients'
+    CREATE_ORDER = '/api/orders'
+    RESET_PASSWORD = '/api/password-reset'
+    CREATE_USER = '/api/auth/register'
+    LOGIN_USER = '/api/auth/login'
+    GET_USER_DATA = '/api/auth/user'
+    DELETE_USER = '/api/auth/user'
+    GET_ALL_ORDERS = '/api/orders/all'
+    GET_USER_ORDERS = '/api/orders'

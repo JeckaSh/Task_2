@@ -1,0 +1,6 @@
+allure-pytest==2.16.0
+allure-python-commons==2.16.0
+Faker==40.20.0
+pytest==9.0.3
+pytest-cov==7.1.0
+requests==2.32.5
