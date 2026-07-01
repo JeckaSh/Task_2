@@ -22,10 +22,9 @@ class TestCreateUser:
         api.delete_user(headers)
 
     @allure.title('Проверка регистрации дубликата пользователя')
-    def test_create_duplicate_user(self, api):
-        data = api.create_user_data()
+    def test_create_duplicate_user(self, api, create_user_fixture):
+        data = {'email': create_user_fixture['email'], 'password': create_user_fixture['password'], 'name': create_user_fixture['name']}
 
-        first_response = api.post(ApiUrls.CREATE_USER, data=data)
         second_response = api.post(ApiUrls.CREATE_USER, data=data)
 
         assert second_response.status_code == 403
@@ -33,10 +32,6 @@ class TestCreateUser:
         body = second_response.json()
 
         assert body['message'] == ApiMessages.USER_ALREADY_EXISTS
-
-        user_del = first_response.json()
-        headers = {'accessToken': user_del['accessToken']} 
-        api.delete_user(headers)
 
     @allure.title('Проверка регистрации пользователя без заполнения обязательных полей')
     @pytest.mark.parametrize('missing_field, error_message', [

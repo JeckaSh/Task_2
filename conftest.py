@@ -19,7 +19,7 @@ def create_user_fixture(api):
 
     json = response.json()
 
-    body = {'email': data['email'], 'password': data['password']}
+    body = {'email': data['email'], 'password': data['password'], 'name': data["name"]}
     headers = {'accessToken': json['accessToken']}    
 
     yield body
@@ -27,13 +27,10 @@ def create_user_fixture(api):
     api.delete_user(headers)
 
 @pytest.fixture
-def user_with_auth(api):
-    data = api.create_user_data()
-
-    api.user_registration(data)
+def user_with_auth(api, create_user_fixture):
     
-    body = {'email': data['email'],
-                'password': data['password'],}
+    body = {'email': create_user_fixture['email'],
+                'password': create_user_fixture['password'],}
 
     login_user = api.user_login(body)
 
